@@ -21,7 +21,7 @@ When the person connected Fetch Hive they chose one workspace, or all of their w
 ## Find before you build
 
 1. `search_workflows` and `search_agents` for what the person already has. Open one with `get_workflow` or `get_agent` before running or changing it.
-2. `search_templates` for the template library and the account's own templates. `get_template` explains a template and its inputs; `use_template` copies it into the workspace, the same as the **Use template** button.
+2. `search_templates` for the template library and the account's own templates. `get_template` explains a template and its inputs; `use_template` copies it into the workspace, the same as the **Use template** button. Templates come in three kinds (`workflow`, `agent`, `pipeline`); every search row says its `kind`, and `get_template` and `use_template` take that same `kind`. A pipeline copy is a draft with its stage workflows, can take up to a minute, and runs with `run_pipeline`.
    - If the person gives you a Fetch Hive share link (a public page for a shared workflow or agent), `use_share` with that link copies it into the workspace, the same as **Edit this workflow** on the page. It is free and runs nothing; then read it with `get_workflow` or `get_agent` and run it with the person's yes.
 3. Only when nothing fits, `build` makes a new workflow or agent from the person's request and saves it as a draft. Building is free.
    - If `build` asks questions, put them to the person and pass their answers back. Don't answer for them.
@@ -70,6 +70,7 @@ Check a workflow's or agent's apps with `list_connections`. If one is missing, `
 A pipeline runs several workflows one after another and stops at checkpoints where the person reviews or chooses before it carries on.
 
 - Read it first: `search_pipelines`, then `get_pipeline` for its stages, checkpoints and start inputs.
+- No pipeline fits yet? `search_templates` with `kind: pipeline`, then `use_template` with `kind: pipeline` copies a ready-made one into the workspace. Its answer lists apps to connect (`needs`).
 - Each stage shows `workflow_version`: the saved version of its workflow it is pinned to, or `latest`. To pin one, call `list_versions` with the stage's `workflow_id`, then `save_pipeline` with that stage's `workflow_version` set to the number (or `"latest"` to unpin). Pinning keeps later edits to the workflow out of the pipeline until you move the pin. Deploy again afterwards if the pipeline is deployed.
 - Stages can run at the same time: in `save_pipeline`, give stages that are next to each other the same `parallel_group` label (lower case letters, digits and underscores, such as `find_leads`). The pipeline starts them together and waits for all of them before the next step. Stages in one group cannot read each other's outputs; a later stage can read all of them. Up to 8 stages per group, never a checkpoint. Send `parallel_group: null` to take a stage out. `get_pipeline` shows each stage's `parallel_group`. Use it when the person asks for stages "in parallel" or when stages do independent work from the same inputs.
 - Quote before running: `run_pipeline` without `approved` gives the cost and the inputs it would use. Pass `approved: true` only after the person says yes.
