@@ -16,5 +16,6 @@
     "automation"
   ],
   "license": "MIT",
-  "privacyPolicyUrl": "https://fetchhive.com/privacy"
+  "privacyPolicyUrl": "https://fetchhive.com/legal/privacy-policy",
+  "icon": "assets/fetch-hive-icon.png"
 }

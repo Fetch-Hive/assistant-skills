@@ -1,0 +1,17 @@
+{
+  "name": "fetch-hive",
+  "displayName": "Fetch Hive",
+  "version": "1.5.0",
+  "description": "Build, test, run and schedule Fetch Hive workflows and AI agents from Cursor, and add them to your own app with no secrets in the code. Asks before anything that costs credits.",
+  "author": {
+    "name": "Fetch Hive",
+    "url": "https://fetchhive.com"
+  },
+  "homepage": "https://docs.fetchhive.com/workspace/connect-assistants",
+  "repository": "https://github.com/Fetch-Hive/assistant-skills",
+  "license": "MIT",
+  "keywords": ["fetch-hive", "workflows", "agents", "mcp", "automation"],
+  "logo": "assets/fetch-hive-icon.svg",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

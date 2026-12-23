@@ -1,6 +1,12 @@
 {
   "name": "fetch-hive",
-  "owner": { "name": "Fetch Hive", "url": "https://fetchhive.com" },
+  "owner": {
+    "name": "Fetch Hive",
+    "url": "https://fetchhive.com"
+  },
+  "metadata": {
+    "description": "The Fetch Hive skill and MCP connector for building, testing, running and scheduling workflows and AI agents."
+  },
   "plugins": [
     {
       "name": "fetch-hive",

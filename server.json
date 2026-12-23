@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Fetch-Hive/fetch-hive",
+  "title": "Fetch Hive",
+  "description": "Build, test, run and schedule AI workflows and agents. Asks before anything that costs credits.",
+  "repository": {
+    "url": "https://github.com/Fetch-Hive/assistant-skills",
+    "source": "github"
+  },
+  "websiteUrl": "https://docs.fetchhive.com/workspace/connect-assistants",
+  "version": "1.5.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Fetch-Hive/assistant-skills/main/assets/fetch-hive-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Fetch-Hive/assistant-skills/main/assets/fetch-hive-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://connect.fetchhive.com/mcp"
+    }
+  ]
+}

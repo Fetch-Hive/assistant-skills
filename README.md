@@ -53,4 +53,10 @@ Your assistant asks before anything that costs credits or acts in your connected
 
 Edit the Markdown in `skills/fetch-hive/`, then run `scripts/build` to rebuild `fetch-hive.zip` and `cursor/fetch-hive.mdc`, and commit all of it together. Keep the content in step with the [Fetch Hive docs](https://docs.fetchhive.com).
 
+## Directory listings
+
+- `server.json` is the entry for the official MCP Registry (`io.github.Fetch-Hive/fetch-hive`). Publish it with `mcp-publisher publish` after raising `version` here and in both `plugin.json` files.
+- `.claude-plugin/` is the Claude plugin and `.cursor-plugin/` is the Cursor plugin. Both use `skills/fetch-hive` and the connector in `.mcp.json`.
+- The icon is in `assets/` (PNG 512 and 400 px, and SVG).
+
 Privacy: [fetchhive.com/legal/privacy-policy](https://fetchhive.com/legal/privacy-policy). License: MIT.
